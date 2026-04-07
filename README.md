@@ -31,8 +31,6 @@ Dự án này triển khai một **pipeline học sâu hai giai đoạn** để 
 ## 📊 Tập Dữ Liệu
 
 - **Kích thước**: 15,000 ảnh DICOM (CXR)
-- **Phân bố**: 71% normal, 29% abnormal
-- **Chú thích**: Consensus ≥ 2/3 từ 3 bác sĩ
 - **Định dạng**: DICOM 12-bit → PNG 8-bit (resize 512×512)
 
 ### Chiến Lược Xử Lý Dữ Liệu
@@ -83,8 +81,8 @@ Lợi ích:
       ┌──────┴──────┐
       ▼             ▼
    NORMAL        ABNORMAL
-   (71%) ──→ → Stage 2
-            (29%)
+                 → Stage 2
+            
 ```
 
 **Chi tiết training:**
@@ -106,7 +104,7 @@ Lợi ích:
 
 ```
 ┌─────────────────────────────────────┐
-│   Ảnh Abnormal (640×640 YOLO)       │
+│   Ảnh Abnormal (YOLO)               │
 └────────────┬────────────────────────┘
              │
              ▼
@@ -382,7 +380,6 @@ FPN (Feature Pyramid Network):
 - ✅ **Không VFlip**: X-ray có anatomy bất đối xứng
 - ✅ **CLAHE**: Tăng local contrast trên ảnh grayscale
 - ✅ **VOI LUT**: Chuyển DICOM raw pixel sang dạng "readable"
-- ✅ **Consensus ≥ 2/3**: Giảm noise nhưng soft weighting giữ 100% data
 - ✅ **Class weights**: Hiếm class (Pneumothorax) được ưu tiên
 
 ---
